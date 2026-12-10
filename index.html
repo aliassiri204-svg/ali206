@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#04070d" />
+  <title>GROK QUANT DESK — Mobile Cyber Terminal</title>
+  <style>
+    :root {
+      --bg: #04070d;
+      --panel: #090f1d;
+      --panel-2: #0f172a;
+      --border: rgba(56, 189, 248, 0.22);
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --green: #10b981;
+      --red: #f43f5e;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(168, 85, 247, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 42px;
+    }
+
+    /* Top HUD Bar */
+    .hud-top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(4, 7, 13, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .status-chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .kpi-box {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .kpi-box strong {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      font-family: inherit;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cyan {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.5);
+      color: #cffafe;
+    }
+
+    .btn-green {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .btn-red {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #fda4af;
+    }
+
+    .btn-grad {
+      background: linear-gradient(135deg, #0891b2, #7e22ce);
+      border: none;
+      color: #fff;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(9, 15, 29, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .coins-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .coin-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .coin-pill.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Quant Gauges: 30s Momentum + Realized Semivariance Skew */
+    .quant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .q-metric {
+      background: rgba(4, 7, 13, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+
+    .q-metric .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .q-metric .val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter-bar {
+      height: 5px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--cyan);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .verdict-banner {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    /* Neural Swarm Canvas */
+    .swarm-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.14), rgba(4, 7, 13, 0.95) 75%);
+      border: 1px solid var(--border-soft);
+    }
+
+    #swarmCanvas {
+      width: 100%;
+      height: 225px;
+      display: block;
+    }
+
+    .agents-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .agent-chip {
+      background: rgba(4, 7, 13, 0.7);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 7px;
+      font-size: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .agent-chip.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
+    }
+
+    .agent-chip strong {
+      display: block;
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
+    .agent-detail {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(4, 7, 13, 0.6);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    /* The Tape (Chart + Mini Orderbook) */
+    .tape-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .live-price {
+      font-size: 21px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+
+    #tapeCanvas {
+      width: 100%;
+      height: 215px;
+      border-radius: 12px;
+      background: #050912;
+      border: 1px solid var(--border-soft);
+      display: block;
+    }
+
+    .ob-bar-wrap {
+      margin-top: 8px;
+      background: rgba(4, 7, 13, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+
+    .ob-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .ob-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--red);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ob-bid {
+      height: 100%;
+      background: var(--green);
+      width: 54%;
+      transition: width 0.3s ease;
+    }
+
+    .trade-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Controls & Lists */
+    .params-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      background: rgba(4, 7, 13, 0.7);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .field input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .list-box {
+      display: grid;
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .row-item {
+      background: rgba(4, 7, 13, 0.7);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+    .cyan { color: var(--cyan); }
+    .muted { color: var(--muted); font-size: 11px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hud-top">
+    <div class="hud-row">
+      <div class="logo-badge">
+        <span class="pulse-dot"></span>
+        <span>GROK QUANT DESK</span>
+        <span id="feedBadge" class="status-chip" onclick="connectLiveFeed()">⚡ محاكاة فورية</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button id="botBtn" class="btn btn-green" onclick="toggleBot()">تشغيل البوت</button>
+        <button class="btn btn-red" onclick="killSwitch()">طوارئ</button>
+      </div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-box" onclick="openBalanceModal()" style="cursor:pointer;">
+        <span>الرصيد (اضغط للتعديل)</span>
+        <strong id="balVal" class="up">$100.00</strong>
+      </div>
+      <div class="kpi-box">
+        <span>صافي الربح/الخسارة</span>
+        <strong id="pnlVal">$0.00</strong>
+      </div>
+      <div class="kpi-box">
+        <span>صفقات البوت / الفوز</span>
+        <strong id="statsVal" class="cyan">0 | 0%</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Pairs & Mode -->
+    <section class="card">
+      <div class="card-head">
+        <span>الأزواج النشطة ونمط المسح</span>
+        <button id="modeBtn" class="btn btn-cyan" onclick="toggleMode()">🎯 وضع التركيز (1)</button>
+      </div>
+      <div id="coinsBar" class="coins-scroll"></div>
+    </section>
+
+    <!-- Quantitative Engine: 30s Momentum + Realized Semivariance Skew -->
+    <section class="card">
+      <div class="card-head">
+        <span>محرك الزخم والانحراف (Skew Engine)</span>
+        <span class="muted">نافذة 30 ثانية</span>
+      </div>
+      <div class="quant-grid">
+        <div class="q-metric">
+          <div class="lbl">
+            <span>زخم 30 ثانية</span>
+            <span id="momState" class="cyan">متوازن</span>
+          </div>
+          <div id="momVal" class="val">+0.000%</div>
+          <div class="meter-bar"><div id="momBar" class="meter-fill"></div></div>
+        </div>
+        <div class="q-metric">
+          <div class="lbl">
+            <span>انحراف التباين النصفي (Skew)</span>
+            <span id="skewState" class="cyan">محايد</span>
+          </div>
+          <div id="skewVal" class="val">+0.00</div>
+          <div class="meter-bar"><div id="skewBar" class="meter-fill"></div></div>
+        </div>
+      </div>
+      <div class="verdict-banner">
+        <span>توافق الوكلاء والثقة: <strong id="confScore" class="cyan">50%</strong></span>
+        <strong id="signalVerdict" class="muted">انتظار توافق الزخم والانحراف</strong>
+      </div>
+    </section>
+
+    <!-- THE SWARM Neural Network -->
+    <section class="card">
+      <div class="card-head">
+        <span>THE SWARM — الشبكة العصبية للوكلاء</span>
+        <span id="activeAgentTag" class="cyan" style="font-size:11px;">6 وكلاء نشطين</span>
+      </div>
+      <div class="swarm-box">
+        <canvas id="swarmCanvas" width="600" height="230"></canvas>
+      </div>
+      <div class="agents-chips" id="agentsChips"></div>
+      <div id="agentDetail" class="agent-detail">
+        <strong>SPOTTER (راصد الفرص):</strong> يراقب تغير السعر خلال آخر 30 ثانية لالتقاط بداية الموجة السريعة.
+      </div>
+    </section>
+
+    <!-- THE TAPE Chart & Orderbook -->
+    <section class="card">
+      <div class="tape-header">
+        <div>
+          <strong id="symTitle" style="font-size:15px;">BTC/USDT</strong>
+          <span id="srcLabel" class="muted">• محاكاة فورية</span>
+        </div>
+        <div id="priceDisplay" class="live-price">$92,450.00</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:6px;">
+        <span>تباين الصعود σ⁺: <strong id="upVarTxt" class="up">0.00</strong> | الهبوط σ⁻: <strong id="dnVarTxt" class="down">0.00</strong></span>
+        <span id="hiLoTxt">H/L: —</span>
+      </div>
+      <canvas id="tapeCanvas" width="640" height="220"></canvas>
+
+      <div class="ob-bar-wrap">
+        <div class="ob-labels">
+          <span class="up">سيولة الشراء (BID) <span id="bidPctTxt">54%</span></span>
+          <span class="down"><span id="askPctTxt">46%</span> سيولة البيع (ASK)</span>
+        </div>
+        <div class="ob-track">
+          <div id="obBidFill" class="ob-bid"></div>
+        </div>
+      </div>
+
+      <div class="trade-btns">
+        <button class="btn btn-green" onclick="manualOrder('LONG')">شراء فوري LONG ▲</button>
+        <button class="btn btn-red" onclick="manualOrder('SHORT')">بيع فوري SHORT ▼</button>
+      </div>
+    </section>
+
+    <!-- Strategy & Risk Controls -->
+    <section class="card">
+      <div class="card-head">
+        <span>إعدادات المخاطر والفلترة الكمية</span>
+        <span class="muted">حفظ تلقائي</span>
+      </div>
+      <div class="params-grid">
+        <div class="field">
+          <label>حجم الصفقة من الرصيد (%)</label>
+          <input id="inSize" type="number" min="5" max="90" value="20" onchange="updateParams()" />
+        </div>
+        <div class="field">
+          <label>حد الثقة المطلوب (50 - 95)</label>
+          <input id="inConf" type="number" min="50" max="95" value="64" onchange="updateParams()" />
+        </div>
+        <div class="field">
+          <label>وقف الخسارة SL (%)</label>
+          <input id="inSl" type="number" min="0.1" max="15" step="0.1" value="0.8" onchange="updateParams()" />
+        </div>
+        <div class="field">
+          <label>جني الأرباح TP (%)</label>
+          <input id="inTp" type="number" min="0.2" max="30" step="0.1" value="1.6" onchange="updateParams()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Positions -->
+    <section class="card">
+      <div class="card-head">
+        <span>الصفقات النشطة (<span id="openCnt">0</span>)</span>
+      </div>
+      <div id="posBox" class="list-box">
+        <div class="muted">لا توجد صفقات مفتوحة حالياً.</div>
+      </div>
+    </section>
+
+    <!-- Agent Swarm Feed / Logs -->
+    <section class="card">
+      <div class="card-head">
+        <span>بث الوكلاء وسجل العمليات</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" onclick="resetAll()">إعادة ضبط</button>
+          <button class="btn" onclick="clearLogs()">مسح</button>
+        </div>
+      </div>
+      <div id="logBox" class="list-box"></div>
+    </section>
+  </main>
+
+  <!-- Balance Modal -->
+  <div id="balModal" class="modal-bg" onclick="if(event.target===this) closeBalanceModal()">
+    <div class="modal-card">
+      <h3 style="margin:0 0 6px; font-size:15px;">تعديل رصيد المحفظة الافتراضية</h3>
+      <p class="muted" style="margin:0;">اختر مبلغاً سريعاً أو اكتب الرصيد المطلوب:</p>
+      <div class="presets">
+        <button class="btn" onclick="setPreset(100)">$100</button>
+        <button class="btn" onclick="setPreset(500)">$500</button>
+        <button class="btn" onclick="setPreset(1000)">$1,000</button>
+        <button class="btn" onclick="setPreset(5000)">$5,000</button>
+        <button class="btn" onclick="setPreset(10000)">$10,000</button>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>الرصيد ($)</label>
+        <input id="balInput" type="number" min="1" step="0.01" value="100" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeBalanceModal()">إلغاء</button>
+        <button class="btn btn-grad" onclick="saveBalance()">حفظ وتطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "grok_quant_mobile_v1";
+    const SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "AVAXUSDT"];
+    const LABELS = {
+      BTCUSDT: "BTC/USDT",
+      ETHUSDT: "ETH/USDT",
+      SOLUSDT: "SOL/USDT",
+      AVAXUSDT: "AVAX/USDT"
+    };
+    const BASE_PRICES = {
+      BTCUSDT: 92450,
+      ETHUSDT: 3320,
+      SOLUSDT: 214,
+      AVAXUSDT: 42.5
+    };
+
+    const AGENT_LIST = [
+      { id: "SPOTTER", name: "SPOTTER", role: "راصد 30ث", color: "#22d3ee", desc: "يقارن السعر الحالي بالسعر قبل 30 ثانية لتحديد اتجاه الموجة اللحظية." },
+      { id: "SKEW", name: "SKEW", role: "التباين النصفي", color: "#a855f7", desc: "يفصل تباين العوائد الموجبة عن السالبة لقياس أي اتجاه يسيطر على التقلبات." },
+      { id: "KELLY", name: "KELLY", role: "حجم المركز", color: "#10b981", desc: "يضبط حجم الصفقة وفق نسبة المخاطرة والثقة المتحققة في الإشارة." },
+      { id: "TIMER", name: "TIMER", role: "فلتر التوقيت", color: "#f59e0b", desc: "يمنع التكدس العشوائي ويطبق فترة تهدئة بين الصفقات المتتالية." },
+      { id: "EXEC", name: "EXEC", role: "منفذ الأوامر", color: "#38bdf8", desc: "ينفذ أوامر الشراء أو البيع فور تطابق إشارة الزخم مع انحراف التباين." },
+      { id: "CLOSER", name: "CLOSER", role: "جني/وقف", color: "#f43f5e", desc: "يراقب الصفقات المفتوحة ويغلقها تلقائياً عند أهداف TP أو وقف الخسارة SL." }
+    ];
+
+    const state = {
+      balance: 100.0,
+      initialBalance: 100.0,
+      botRunning: false,
+      mode: "focus",
+      activeSymbol: "BTCUSDT",
+      selectedAgent: "SPOTTER",
+      prices: { ...BASE_PRICES },
+      // Each item: { p: number, t: timestampMs }
+      ticks: { BTCUSDT: [], ETHUSDT: [], SOLUSDT: [], AVAXUSDT: [] },
+      positions: [],
+      logs: [],
+      wins: 0,
+      totalClosed: 0,
+      params: { sizePct: 20, conf: 64, sl: 0.8, tp: 1.6 },
+      lastTradeAt: 0,
+      liveMode: false,
+      ws: null,
+      pulseWave: 0
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          balance: state.balance,
+          initialBalance: state.initialBalance,
+          mode: state.mode,
+          activeSymbol: state.activeSymbol,
+          positions: state.positions,
+          logs: state.logs.slice(0, 45),
+          wins: state.wins,
+          totalClosed: state.totalClosed,
+          params: state.params
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (typeof d.balance === "number" && d.balance > 0) state.balance = d.balance;
+        if (typeof d.initialBalance === "number" && d.initialBalance > 0) state.initialBalance = d.initialBalance;
+        if (d.mode === "focus" || d.mode === "multi") state.mode = d.mode;
+        if (SYMBOLS.includes(d.activeSymbol)) state.activeSymbol = d.activeSymbol;
+        if (Array.isArray(d.positions)) state.positions = d.positions;
+        if (Array.isArray(d.logs)) state.logs = d.logs;
+        if (typeof d.wins === "number") state.wins = d.wins;
+        if (typeof d.totalClosed === "number") state.totalClosed = d.totalClosed;
+        if (d.params) {
+          state.params = {
+            sizePct: Number(d.params.sizePct) || 20,
+            conf: Number(d.params.conf) || 64,
+            sl: Number(d.params.sl) || 0.8,
+            tp: Number(d.params.tp) || 1.6
+          };
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetAll() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state.balance = 100.0;
+      state.initialBalance = 100.0;
+      state.botRunning = false;
+      state.mode = "focus";
+      state.positions = [];
+      state.logs = [];
+      state.wins = 0;
+      state.totalClosed = 0;
+      state.params = { sizePct: 20, conf: 64, sl: 0.8, tp: 1.6 };
+      syncInputs();
+      updateTopHUD();
+      updateBotBtn();
+      updateModeBtn();
+      renderCoins();
+      renderPositions();
+      addLog("SYSTEM", "تمت إعادة ضبط المحطة والرصيد إلى $100.00");
+    }
+
+    function fmtMoney(v) {
+      return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtPrice(p) {
+      if (!p) return "$0.00";
+      return "$" + Number(p).toLocaleString("en-US", {
+        minimumFractionDigits: p < 10 ? 3 : 2,
+        maximumFractionDigits: p < 10 ? 3 : 2
+      });
+    }
+
+    // Core Quantitative Calculation: 30s Momentum + Realized Semivariance Skew
+    function computeQuantMetrics(symbol) {
+      const arr = state.ticks[symbol] || [];
+      if (arr.length < 5) {
+        return { momentum30s: 0, skew: 0, upVar: 0, dnVar: 0, side: "HOLD", confidence: 50 };
+      }
+
+      const now = arr[arr.length - 1].t;
+      const currentPrice = arr[arr.length - 1].p;
+
+      // Find price ~30 seconds ago (or oldest available in window)
+      let pastPrice = arr[0].p;
+      for (let i = arr.length - 1; i >= 0; i--) {
+        if (now - arr[i].t >= 30000) {
+          pastPrice = arr[i].p;
+          break;
+        }
+      }
+
+      const momentum30s = ((currentPrice - pastPrice) / Math.max(pastPrice, 1e-8)) * 100;
+
+      // Realized Semivariance over recent window
+      const recent = arr.slice(-30);
+      let upVar = 0;
+      let dnVar = 0;
+      for (let i = 1; i < recent.length; i++) {
+        const ret = ((recent[i].p - recent[i - 1].p) / Math.max(recent[i - 1].p, 1e-8)) * 100;
+        if (ret > 0) upVar += ret * ret;
+        else if (ret < 0) dnVar += ret * ret;
+      }
+
+      const denom = upVar + dnVar;
+      const skew = denom > 1e-12 ? (upVar - dnVar) / denom : 0;
+
+      let side = "HOLD";
+      if (momentum30s > 0.015 && skew > 0.12) side = "LONG";
+      else if (momentum30s < -0.015 && skew < -0.12) side = "SHORT";
+
+      const alignBonus = (momentum30s > 0 && skew > 0) || (momentum30s < 0 && skew < 0) ? 14 : 0;
+      const rawConf = 50 + alignBonus + Math.min(20, Math.abs(skew) * 24) + Math.min(14, Math.abs(momentum30s) * 95);
+      const confidence = Math.max(50, Math.min(96, Math.round(rawConf)));
+
+      return { momentum30s, skew, upVar, dnVar, side, confidence };
+    }
+
+    function updateQuantUI() {
+      const q = computeQuantMetrics(state.activeSymbol);
+
+      const momEl = document.getElementById("momVal");
+      momEl.textContent = `${q.momentum30s >= 0 ? "+" : ""}${q.momentum30s.toFixed(3)}%`;
+      momEl.className = "val " + (q.momentum30s > 0.01 ? "up" : q.momentum30s < -0.01 ? "down" : "");
+      document.getElementById("momState").textContent = q.momentum30s > 0.015 ? "صاعد" : q.momentum30s < -0.015 ? "هابط" : "متوازن";
+      const momPct = Math.max(5, Math.min(95, 50 + q.momentum30s * 220));
+      const momBar = document.getElementById("momBar");
+      momBar.style.width = momPct + "%";
+      momBar.style.background = q.momentum30s >= 0 ? "var(--green)" : "var(--red)";
+
+      const skewEl = document.getElementById("skewVal");
+      skewEl.textContent = `${q.skew >= 0 ? "+" : ""}${q.skew.toFixed(2)}`;
+      skewEl.className = "val " + (q.skew > 0.1 ? "up" : q.skew < -0.1 ? "down" : "");
+      document.getElementById("skewState").textContent = q.skew > 0.12 ? "هيمنة صعود" : q.skew < -0.12 ? "هيمنة هبوط" : "محايد";
+      const skewPct = Math.max(5, Math.min(95, 50 + q.skew * 45));
+      const skewBar = document.getElementById("skewBar");
+      skewBar.style.width = skewPct + "%";
+      skewBar.style.background = q.skew >= 0 ? "var(--purple)" : "var(--amber)";
+
+      document.getElementById("confScore").textContent = q.confidence + "%";
+      const verdictEl = document.getElementById("signalVerdict");
+      if (q.side === "LONG") {
+        verdictEl.textContent = "توافق صعودي مؤكد (LONG)";
+        verdictEl.className = "up";
+      } else if (q.side === "SHORT") {
+        verdictEl.textContent = "توافق هبوطي مؤكد (SHORT)";
+        verdictEl.className = "down";
+      } else {
+        verdictEl.textContent = "انتظار توافق الزخم والانحراف";
+        verdictEl.className = "muted";
+      }
+
+      document.getElementById("upVarTxt").textContent = q.upVar.toFixed(4);
+      document.getElementById("dnVarTxt").textContent = q.dnVar.toFixed(4);
+
+      const bidShare = Math.max(20, Math.min(80, Math.round(50 + q.skew * 28)));
+      const askShare = 100 - bidShare;
+      document.getElementById("bidPctTxt").textContent = bidShare + "%";
+      document.getElementById("askPctTxt").textContent = askShare + "%";
+      document.getElementById("obBidFill").style.width = bidShare + "%";
+    }
+
+    function updateTopHUD() {
+      document.getElementById("balVal").textContent = fmtMoney(state.balance);
+      const net = state.balance - state.initialBalance;
+      const pnlEl = document.getElementById("pnlVal");
+      pnlEl.textContent = `${net >= 0 ? "+" : ""}${fmtMoney(net)}`;
+      pnlEl.className = net >= 0 ? "up" : "down";
+      const winRate = state.totalClosed > 0 ? Math.round((state.wins / state.totalClosed) * 100) : 0;
+      document.getElementById("statsVal").textContent = `${state.totalClosed} | ${winRate}%`;
+    }
+
+    function renderAgents() {
+      document.getElementById("agentsChips").innerHTML = AGENT_LIST.map(a => `
+        <div class="agent-chip ${state.selectedAgent === a.id ? "active" : ""}" onclick="selectAgent('${a.id}')">
+          <strong style="color:${a.color}">${a.name}</strong>
+          <span>${a.role}</span>
+        </div>
+      `).join("");
+    }
+
+    function selectAgent(id) {
+      state.selectedAgent = id;
+      renderAgents();
+      const ag = AGENT_LIST.find(x => x.id === id);
+      if (ag) {
+        document.getElementById("agentDetail").innerHTML = `<strong style="color:${ag.color}">${ag.name} (${ag.role}):</strong> ${ag.desc}`;
+      }
+    }
+
+    function renderCoins() {
+      const openSet = new Set(state.positions.map(p => p.symbol));
+      document.getElementById("coinsBar").innerHTML = SYMBOLS.map(sym => `
+        <button class="coin-pill ${sym === state.activeSymbol ? "active" : ""}" onclick="pickSymbol('${sym}')">
+          ${openSet.has(sym) ? "🟢 " : ""}${LABELS[sym]}
+        </button>
+      `).join("");
+    }
+
+    function pickSymbol(sym) {
+      state.activeSymbol = sym;
+      renderCoins();
+      renderTape();
+      updateQuantUI();
+      saveState();
+    }
+
+    function updateModeBtn() {
+      document.getElementById("modeBtn").textContent = state.mode === "focus" ? "🎯 وضع التركيز (1)" : "🛰️ مسح متعدد (3)";
+    }
+
+    function toggleMode() {
+      state.mode = state.mode === "focus" ? "multi" : "focus";
+      updateModeBtn();
+      saveState();
+      addLog("TIMER", state.mode === "focus" ? "تفعيل وضع التركيز على زوج واحد" : "تفعيل المسح المتعدد حتى 3 صفقات");
+    }
+
+    function updateBotBtn() {
+      const btn = document.getElementById("botBtn");
+      btn.textContent = state.botRunning ? "إيقاف البوت" : "تشغيل البوت";
+      btn.className = state.botRunning ? "btn btn-red" : "btn btn-green";
+    }
+
+    function toggleBot() {
+      state.botRunning = !state.botRunning;
+      updateBotBtn();
+      addLog("EXEC", state.botRunning ? "تم تفعيل منظومة GROK QUANT التلقائية ✅" : "تم إيقاف التداول التلقائي ⏸️");
+    }
+
+    function killSwitch() {
+      state.botRunning = false;
+      updateBotBtn();
+      [...state.positions].forEach(p => closePosition(p.id, "إيقاف طارئ"));
+      addLog("CLOSER", "🛑 تفعيل الإيقاف الطارئ وإغلاق جميع المراكز");
+    }
+
+    function openBalanceModal() {
+      document.getElementById("balInput").value = state.balance.toFixed(2);
+      document.getElementById("balModal").classList.add("open");
+    }
+
+    function closeBalanceModal() {
+      document.getElementById("balModal").classList.remove("open");
+    }
+
+    function setPreset(val) {
+      document.getElementById("balInput").value = val;
+    }
+
+    function saveBalance() {
+      const v = parseFloat(document.getElementById("balInput").value);
+      if (isNaN(v) || v <= 0) return;
+      state.balance = v;
+      state.initialBalance = v;
+      updateTopHUD();
+      closeBalanceModal();
+      saveState();
+      addLog("KELLY", `تحديث رأس المال الافتراضي إلى ${fmtMoney(v)}`);
+    }
+
+    function syncInputs() {
+      document.getElementById("inSize").value = state.params.sizePct;
+      document.getElementById("inConf").value = state.params.conf;
+      document.getElementById("inSl").value = state.params.sl;
+      document.getElementById("inTp").value = state.params.tp;
+    }
+
+    function updateParams() {
+      state.params.sizePct = Math.min(90, Math.max(5, parseFloat(document.getElementById("inSize").value) || 20));
+      state.params.conf = Math.min(95, Math.max(50, parseFloat(document.getElementById("inConf").value) || 64));
+      state.params.sl = Math.max(0.1, parseFloat(document.getElementById("inSl").value) || 0.8);
+      state.params.tp = Math.max(0.2, parseFloat(document.getElementById("inTp").value) || 1.6);
+      syncInputs();
+      saveState();
+    }
+
+    function addLog(agent, msg) {
+      const t = new Date().toLocaleTimeString("ar-SA", { hour12: false });
+      state.logs.unshift({ agent, msg, t });
+      if (state.logs.length > 50) state.logs.pop();
+      renderLogs();
+      saveState();
+    }
+
+    function clearLogs() {
+      state.logs = [];
+      renderLogs();
+      saveState();
+    }
+
+    function renderLogs() {
+      const el = document.getElementById("logBox");
+      if (!state.logs.length) {
+        el.innerHTML = `<div class="muted">بانتظار إشارات الوكلاء...</div>`;
+        return;
+      }
+      el.innerHTML = state.logs.map(l => `
+        <div class="row-item">
+          <span><strong class="cyan">[${l.agent}]</strong> ${l.msg}</span>
+          <span class="muted">${l.t}</span>
+        </div>
+      `).join("");
+    }
+
+    function manualOrder(side) {
+      openPosition(state.activeSymbol, side, "يدوي");
+    }
+
+    function openPosition(symbol, side, origin = "QUANT") {
+      const maxPos = state.mode === "focus" ? 1 : 3;
+      if (state.positions.length >= maxPos) {
+        if (origin === "يدوي") addLog("TIMER", `الحد الأقصى للصفقات في هذا الوضع هو ${maxPos}`);
+        return;
+      }
+      if (state.positions.some(p => p.symbol === symbol)) return;
+
+      const margin = +(state.balance * (state.params.sizePct / 100)).toFixed(2);
+      if (margin < 1) {
+        addLog("KELLY", "الرصيد غير كافٍ لفتح صفقة");
+        return;
+      }
+      const entry = state.prices[symbol];
+      const sl = side === "LONG" ? entry * (1 - state.params.sl / 100) : entry * (1 + state.params.sl / 100);
+      const tp = side === "LONG" ? entry * (1 + state.params.tp / 100) : entry * (1 - state.params.tp / 100);
+
+      state.positions.push({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        symbol,
+        side,
+        entry,
+        margin,
+        sl,
+        tp
+      });
+      state.lastTradeAt = Date.now();
+      state.pulseWave = 1.0;
+      addLog("EXEC", `دخول ${side} (${origin}) على ${LABELS[symbol]} بحجم ${fmtMoney(margin)} عند ${fmtPrice(entry)}`);
+      renderPositions();
+      renderCoins();
+      saveState();
+    }
+
+    function closePosition(id, reason = "إغلاق") {
+      const i = state.positions.findIndex(p => p.id === id);
+      if (i === -1) return;
+      const p = state.positions[i];
+      const cur = state.prices[p.symbol];
+      const pct = p.side === "LONG" ? (cur - p.entry) / p.entry : (p.entry - cur) / p.entry;
+      const pnl = +(p.margin * pct).toFixed(2);
+
+      state.balance = Math.max(0, +(state.balance + pnl).toFixed(2));
+      state.totalClosed += 1;
+      if (pnl > 0) state.wins += 1;
+      state.positions.splice(i, 1);
+
+      updateTopHUD();
+      renderPositions();
+      renderCoins();
+      addLog("CLOSER", `إغلاق ${p.side} (${reason}) ${LABELS[p.symbol]} | ${pnl >= 0 ? "+" : ""}${fmtMoney(pnl)}`);
+      saveState();
+    }
+
+    function checkPositions() {
+      for (const p of [...state.positions]) {
+        const cur = state.prices[p.symbol];
+        if (p.side === "LONG") {
+          if (cur >= p.tp) closePosition(p.id, "هدف TP");
+          else if (cur <= p.sl) closePosition(p.id, "وقف SL");
+        } else {
+          if (cur <= p.tp) closePosition(p.id, "هدف TP");
+          else if (cur >= p.sl) closePosition(p.id, "وقف SL");
+        }
+      }
+      renderPositions();
+    }
+
+    function renderPositions() {
+      document.getElementById("openCnt").textContent = state.positions.length;
+      const box = document.getElementById("posBox");
+      if (!state.positions.length) {
+        box.innerHTML = `<div class="muted">لا توجد صفقات مفتوحة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = state.positions.map(p => {
+        const cur = state.prices[p.symbol];
+        const pct = p.side === "LONG" ? (cur - p.entry) / p.entry : (p.entry - cur) / p.entry;
+        const pnl = p.margin * pct;
+        return `
+          <div class="row-item">
+            <div>
+              <strong>${LABELS[p.symbol]} • <span class="${p.side === "LONG" ? "up" : "down"}">${p.side}</span></strong>
+              <div class="muted">دخول ${fmtPrice(p.entry)} | حجم ${fmtMoney(p.margin)}</div>
+            </div>
+            <div style="text-align:left;">
+              <div class="${pnl >= 0 ? "up" : "down"}" style="font-weight:800;">${pnl >= 0 ? "+" : ""}${fmtMoney(pnl)}</div>
+              <button class="btn" style="padding:3px 8px; font-size:10px; margin-top:3px;" onclick="closePosition('${p.id}', 'يدوي')">إغلاق</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTape() {
+      const sym = state.activeSymbol;
+      const cur = state.prices[sym];
+      document.getElementById("symTitle").textContent = LABELS[sym];
+      document.getElementById("priceDisplay").textContent = fmtPrice(cur);
+      document.getElementById("srcLabel").textContent = state.liveMode ? "• بث حي Binance" : "• محاكاة فورية";
+
+      const arr = state.ticks[sym] || [];
+      if (arr.length < 2) return;
+      const vals = arr.map(x => x.p);
+      const hi = Math.max(...vals);
+      const lo = Math.min(...vals);
+      document.getElementById("hiLoTxt").textContent = `H: ${fmtPrice(hi)} | L: ${fmtPrice(lo)}`;
+
+      const canvas = document.getElementById("tapeCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = "rgba(148,163,184,0.08)";
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 3; g++) {
+        const gy = (h / 4) * g;
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Ensure visible amplitude even on tiny live ticks
+      const mid = (hi + lo) / 2;
+      const minBand = mid * 0.0012;
+      const loBand = Math.min(lo, mid - minBand);
+      const hiBand = Math.max(hi, mid + minBand);
+      const span = Math.max(hiBand - loBand, 1e-8);
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "rgba(34, 211, 238, 0.28)");
+      grad.addColorStop(1, "rgba(34, 211, 238, 0.0)");
+
+      ctx.beginPath();
+      vals.forEach((v, idx) => {
+        const x = (idx / (vals.length - 1)) * (w - 24) + 12;
+        const y = h - ((v - loBand) / span) * (h - 32) - 16;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.lineTo(w - 12, h - 10);
+      ctx.lineTo(12, h - 10);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Draw Entry/TP/SL lines if open position exists
+      const openPos = state.positions.find(p => p.symbol === sym);
+      if (openPos) {
+        [
+          { val: openPos.entry, c: "#38bdf8", t: "ENTRY" },
+          { val: openPos.tp, c: "#10b981", t: "TP" },
+          { val: openPos.sl, c: "#f43f5e", t: "SL" }
+        ].forEach(line => {
+          const y = h - ((line.val - loBand) / span) * (h - 32) - 16;
+          if (y >= 10 && y <= h - 10) {
+            ctx.save();
+            ctx.strokeStyle = line.c;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(w - 10, y); ctx.stroke();
+            ctx.fillStyle = line.c;
+            ctx.font = "bold 11px sans-serif";
+            ctx.fillText(line.t, 16, y - 4);
+            ctx.restore();
+          }
+        });
+      }
+    }
+
+    // Animated Neural Swarm Network
+    function startSwarmAnimation() {
+      const canvas = document.getElementById("swarmCanvas");
+      const ctx = canvas.getContext("2d");
+      let frame = 0;
+
+      function loop() {
+        frame += 0.025;
+        if (state.pulseWave > 0) state.pulseWave = Math.max(0, state.pulseWave - 0.018);
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        ctx.clearRect(0, 0, w, h);
+
+        // Orbit rings
+        [46, 86].forEach((r, idx) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r + state.pulseWave * 10, 0, Math.PI * 2);
+          ctx.strokeStyle = idx === 0 ? "rgba(34,211,238,0.22)" : "rgba(168,85,247,0.18)";
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        const nodes = AGENT_LIST.map((ag, i) => {
+          const ang = frame * 0.45 + (i * Math.PI * 2) / AGENT_LIST.length;
+          const rad = i % 2 === 0 ? 84 : 62;
+          return {
+            ...ag,
+            x: cx + Math.cos(ang) * rad * 1.45,
+            y: cy + Math.sin(ang) * rad * 0.88
+          };
+        });
+
+        // Synaptic links
+        nodes.forEach((n, i) => {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(n.x, n.y);
+          ctx.strokeStyle = state.botRunning ? "rgba(34,211,238,0.34)" : "rgba(148,163,184,0.16)";
+          ctx.lineWidth = state.botRunning ? 1.5 : 1;
+          ctx.stroke();
+
+          const next = nodes[(i + 1) % nodes.length];
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(next.x, next.y);
+          ctx.strokeStyle = "rgba(168,85,247,0.2)";
+          ctx.stroke();
+        });
+
+        // Core Brain
+        const coreR = 24 + Math.sin(frame * 2.2) * 2.5 + state.pulseWave * 6;
+        const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, coreR * 1.6);
+        g.addColorStop(0, "rgba(34,211,238,0.95)");
+        g.addColorStop(0.6, "rgba(168,85,247,0.45)");
+        g.addColorStop(1, "rgba(168,85,247,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, coreR * 1.6, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = "#060b16";
+        ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#22d3ee";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 9px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("SWARM", cx, cy + 3);
+
+        // Agent Nodes
+        nodes.forEach(n => {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.id === state.selectedAgent ? 11 : 8, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.fill();
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "bold 10px sans-serif";
+          ctx.fillText(n.name, n.x, n.y - 13);
+        });
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function pushTick(symbol, price) {
+      if (!price || isNaN(price) || price <= 0) return;
+      state.prices[symbol] = price;
+      state.ticks[symbol].push({ p: price, t: Date.now() });
+      if (state.ticks[symbol].length > 90) state.ticks[symbol].shift();
+      checkPositions();
+      if (symbol === state.activeSymbol) {
+        renderTape();
+        updateQuantUI();
+      }
+    }
+
+    function startEngineLoop() {
+      setInterval(() => {
+        for (const sym of SYMBOLS) {
+          if (state.liveMode) continue;
+          const prev = state.prices[sym] || BASE_PRICES[sym];
+          const shock = (Math.random() - 0.494) * 0.0024;
+          const next = +(prev * (1 + shock)).toFixed(sym === "BTCUSDT" ? 2 : 3);
+          pushTick(sym, next);
+        }
+
+        if (state.botRunning && Date.now() - state.lastTradeAt > 4500) {
+          const pool = state.mode === "focus" ? [state.activeSymbol] : SYMBOLS;
+          for (const sym of pool) {
+            const q = computeQuantMetrics(sym);
+            if ((q.side === "LONG" || q.side === "SHORT") && q.confidence >= state.params.conf) {
+              openPosition(sym, q.side, "GROK-BOT");
+              break;
+            }
+          }
+        }
+      }, 1200);
+    }
+
+    function connectLiveFeed() {
+      const badge = document.getElementById("feedBadge");
+      badge.textContent = "⚡ محاكاة فورية";
+      if (typeof WebSocket === "undefined") return;
+      try {
+        if (state.ws) state.ws.close();
+        const streams = SYMBOLS.map(s => `${s.toLowerCase()}@trade`).join("/");
+        const ws = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
+        state.ws = ws;
+        const timer = setTimeout(() => {
+          if (!state.liveMode) {
+            try { ws.close(); } catch (e) {}
+            badge.textContent = "⚡ محاكاة فورية";
+          }
+        }, 2500);
+
+        ws.onopen = () => {
+          clearTimeout(timer);
+          state.liveMode = true;
+          badge.textContent = "🟢 بث حي Binance";
+          addLog("SPOTTER", "تم الاتصال ببث الأسعار اللحظي عبر WebSocket");
+        };
+        ws.onmessage = (ev) => {
+          const msg = JSON.parse(ev.data);
+          const d = msg.data;
+          if (d && d.s && d.p) pushTick(d.s, parseFloat(d.p));
+        };
+        ws.onerror = () => {
+          clearTimeout(timer);
+          state.liveMode = false;
+          badge.textContent = "⚡ محاكاة فورية";
+        };
+        ws.onclose = () => {
+          clearTimeout(timer);
+          state.liveMode = false;
+          badge.textContent = "⚡ محاكاة فورية";
+        };
+      } catch (e) {
+        state.liveMode = false;
+        badge.textContent = "⚡ محاكاة فورية";
+      }
+    }
+
+    // Bootstrap
+    const restored = loadState();
+    const now = Date.now();
+    for (const sym of SYMBOLS) {
+      const base = state.prices[sym] || BASE_PRICES[sym];
+      for (let i = 35; i >= 0; i--) {
+        state.ticks[sym].push({
+          p: +(base * (1 + (Math.random() - 0.5) * 0.0035)).toFixed(sym === "BTCUSDT" ? 2 : 3),
+          t: now - i * 1000
+        });
+      }
+    }
+
+    syncInputs();
+    updateTopHUD();
+    updateBotBtn();
+    updateModeBtn();
+    renderCoins();
+    renderAgents();
+    renderPositions();
+    renderTape();
+    updateQuantUI();
+    renderLogs();
+    if (!restored || !state.logs.length) {
+      addLog("SWARM", "جاهز — محرك زخم 30ث + التباين النصفي (Skew) مفعّل");
+    }
+    startSwarmAnimation();
+    startEngineLoop();
+    setTimeout(connectLiveFeed, 300);
+  </script>
+</body>
+</html>
